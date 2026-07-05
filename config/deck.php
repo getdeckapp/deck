@@ -188,6 +188,28 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Job payload capture
+    |--------------------------------------------------------------------------
+    |
+    | Opt-in capture of a queued job's constructor arguments, transmitted to
+    | Deck Cloud alongside each event. Off by default: arguments frequently
+    | contain sensitive data, so nothing is captured or sent until you enable
+    | it (and the receiving project also has capture enabled in Deck Cloud).
+    |
+    | Redaction of sensitive keys happens Cloud-side. `max_bytes` / `max_depth`
+    | mirror the Cloud ingest limits so an oversized payload is dropped here
+    | rather than rejected there (which would discard the whole event).
+    |
+    */
+    'payload' => [
+        'enabled' => (bool) env('DECK_STORE_PAYLOAD', false),
+        'max_bytes' => (int) env('DECK_PAYLOAD_MAX_BYTES', 16_384),
+        'max_depth' => (int) env('DECK_PAYLOAD_MAX_DEPTH', 8),
+        'max_items' => (int) env('DECK_PAYLOAD_MAX_ITEMS', 100),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Recording diagnostics
     |--------------------------------------------------------------------------
     |
