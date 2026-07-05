@@ -12,6 +12,7 @@ use Deck\Deck\Core\DeckResilience;
 use Deck\Deck\Data\JobExecutionRecord;
 use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Exceptions\JobCancelledException;
+use Deck\Deck\Recording\CapturedJobPayload;
 use Deck\Deck\Recording\JobExecutionTiming;
 use Deck\Deck\Recording\JobProgress;
 use Deck\Deck\Recording\QueuedJobMetadata;
@@ -142,6 +143,7 @@ class RecordJobExecution
                 durationMs: (int) $startedAt->diffInMilliseconds($finishedAt),
                 waitMs: $state?->waitMs,
                 tags: $metadata->tags,
+                payload: CapturedJobPayload::pull($metadata->uuid, $metadata->attempt),
             ));
 
             JobExecutionTiming::markTerminal($metadata->uuid, $metadata->attempt);
@@ -178,6 +180,7 @@ class RecordJobExecution
                 exceptionClass: $isCancelled ? null : $exception::class,
                 exceptionMessage: $isCancelled ? null : $this->truncateExceptionMessage($exception->getMessage()),
                 exceptionTrace: $isCancelled ? null : $this->truncateExceptionTrace($exception),
+                payload: CapturedJobPayload::pull($metadata->uuid, $metadata->attempt),
             ));
 
             JobExecutionTiming::markTerminal($metadata->uuid, $metadata->attempt);

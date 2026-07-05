@@ -2,8 +2,11 @@
 
 namespace Deck\Deck\Queue;
 
+use Deck\Deck\Core\DeckResilience;
 use Deck\Deck\Dispatch\DispatchLineage;
 use Deck\Deck\Middleware\Blockable;
+use Deck\Deck\Recording\CapturedJobPayload;
+use Deck\Deck\Recording\JobPayloadExtractor;
 use Exception;
 use Illuminate\Contracts\Queue\Job;
 use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
@@ -23,6 +26,8 @@ class DeckCallQueuedHandler extends CallQueuedHandler
             if ($command instanceof \__PHP_Incomplete_Class) {
                 throw new Exception('Job is incomplete class: '.json_encode($command));
             }
+
+            $this->captureJobPayload($job, $command);
 
             $middleware = array_merge(
                 [new Blockable],
@@ -56,6 +61,28 @@ class DeckCallQueuedHandler extends CallQueuedHandler
                         $command, $this->resolveHandler($job, $command)
                     );
                 });
+        });
+    }
+
+    /**
+     * Extract and stash the command's payload so the terminal lifecycle recorder
+     * — which only sees the queue job, not the live command — can attach it.
+     * Opt-in via deck.payload.enabled; never allowed to disrupt job execution.
+     */
+    private function captureJobPayload(Job $job, mixed $command): void
+    {
+        if (! config('deck.payload.enabled', false) || ! is_object($command)) {
+            return;
+        }
+
+        DeckResilience::runSilentlyVoid(function () use ($job, $command): void {
+            $payload = JobPayloadExtractor::extract($command);
+
+            if ($payload === null) {
+                return;
+            }
+
+            CapturedJobPayload::remember($job->uuid(), $job->attempts(), $payload);
         });
     }
 

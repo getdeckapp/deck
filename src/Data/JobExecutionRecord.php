@@ -10,6 +10,8 @@ readonly class JobExecutionRecord
 {
     /**
      * @param  list<string>|null  $tags
+     * @param  array<string, mixed>|null  $context
+     * @param  array<string, mixed>|null  $payload
      */
     public function __construct(
         public QueuedJobMetadata $metadata,
@@ -25,6 +27,7 @@ readonly class JobExecutionRecord
         public ?string $exceptionTrace = null,
         public ?array $tags = null,
         public ?array $context = null,
+        public ?array $payload = null,
         public ?ObservabilitySnapshot $observability = null,
     ) {}
 }

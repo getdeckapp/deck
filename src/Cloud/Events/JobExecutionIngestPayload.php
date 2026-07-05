@@ -63,6 +63,10 @@ class JobExecutionIngestPayload
             $payload['context'] = $record->context;
         }
 
+        if ($record->payload !== null && $record->payload !== [] && config('deck.payload.enabled', false)) {
+            $payload['payload'] = $record->payload;
+        }
+
         return $payload;
     }
 
