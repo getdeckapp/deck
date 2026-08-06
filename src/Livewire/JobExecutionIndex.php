@@ -2,7 +2,7 @@
 
 namespace Deck\Deck\Livewire;
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Livewire\Concerns\FiltersExecutions;
 use Deck\Deck\Livewire\Concerns\InteractsWithExecutions;
 use Deck\Deck\Models\JobExecution;

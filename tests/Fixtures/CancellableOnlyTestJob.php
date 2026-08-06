@@ -2,7 +2,7 @@
 
 namespace Deck\Deck\Tests\Fixtures;
 
-use Deck\Deck\Middleware\Cancellable;
+use Deck\Core\Middleware\Cancellable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

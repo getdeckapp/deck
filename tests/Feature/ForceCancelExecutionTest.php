@@ -1,9 +1,9 @@
 <?php
 
-use Deck\Deck\Cancellation\JobCancellation;
-use Deck\Deck\Core\DeckInstallation;
+use Deck\Core\Cancellation\JobCancellation;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Support\DeckInstallation;
 use Deck\Deck\Deck;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Livewire\JobExecutionShow;
 use Deck\Deck\Models\JobExecution;
 use Deck\Deck\Tests\Fixtures\SuccessfulTestJob;

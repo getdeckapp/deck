@@ -1,7 +1,7 @@
 <?php
 
-use Deck\Deck\Core\DeckInstallation;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Support\DeckInstallation;
 use Deck\Deck\Models\JobClassStat;
 
 it('scopes stats to the current installation', function () {

@@ -1,7 +1,7 @@
 <?php
 
-use Deck\Deck\Enums\DispatchGroupSource;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\DispatchGroupSource;
+use Deck\Core\Enums\JobExecutionStatus;
 
 it('uses job uuid and attempt in the activity show url', function () {
     $execution = createDeckExecution();

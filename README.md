@@ -37,6 +37,20 @@ DECK_API_KEY=your-agent-token
 
 ---
 
+## Packages
+
+Deck is three Composer packages built around one event seam. `composer require deck/deck` gives you everything below; you never install the pieces by hand.
+
+| Package | Install for | Database? | Dashboard? |
+| --- | --- | --- | --- |
+| [`deck/deck`](https://github.com/getdeckapp/deck) | The full self-hosted app (this package) | Yes | Yes |
+| [`deck/cloud`](https://github.com/getdeckapp/cloud) | A slim, DB-free agent that only streams to Deck Cloud | No | No |
+| [`deck/core`](https://github.com/getdeckapp/core) | The shared queue-instrumentation kernel (a dependency) | No | No |
+
+Running workers on a box where you want observability and remote control but **not** a local dashboard or database? Install just `deck/cloud`. See [docs/PACKAGE-BOUNDARIES.md](docs/PACKAGE-BOUNDARIES.md).
+
+---
+
 ## Documentation
 
 

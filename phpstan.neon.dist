@@ -9,7 +9,3 @@ parameters:
     tmpDir: build/phpstan
     stubFiles:
         - stubs/horizon.stub
-    ignoreErrors:
-        -
-            message: '#Parameter \#1 \$view of function view expects view-string\|null, string given\.#'
-            path: src/*

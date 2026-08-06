@@ -115,7 +115,7 @@ Deck does **not** store serialized job payloads by default. Exception messages a
 DECK_STORE_CONTEXT=true
 ```
 
-Only when jobs implement `Deck\Deck\Contracts\ExposesDeckContext` with non-sensitive scalars — never tokens, passwords, or PII.
+Only when jobs implement `Deck\Core\Contracts\ExposesDeckContext` with non-sensitive scalars — never tokens, passwords, or PII.
 
 ## Incident response
 

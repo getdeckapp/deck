@@ -1,6 +1,6 @@
 <?php
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Presentation\QueueInsights;
 
 it('ranks busy queues from deck execution data', function () {

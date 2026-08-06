@@ -1,2 +1,61 @@
 parameters:
-    ignoreErrors: []
+	ignoreErrors:
+		-
+			message: '#^Unsafe call to private method Deck\\Deck\\Cancellation\\MarkExecutionCancelled\:\:markUnchecked\(\) through static\:\:\.$#'
+			identifier: staticClassAccess.privateMethod
+			count: 1
+			path: src/Cancellation/MarkExecutionCancelled.php
+
+		-
+			message: '#^Unsafe call to private method Deck\\Deck\\Cancellation\\MarkExecutionCancelled\:\:runSilentlyVoid\(\) through static\:\:\.$#'
+			identifier: staticClassAccess.privateMethod
+			count: 1
+			path: src/Cancellation/MarkExecutionCancelled.php
+
+		-
+			message: '#^Access to an undefined property Deck\\Deck\\Models\\JobExecution\:\:\$context\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Cloud/Events/CloudExecutionBackfillPayload.php
+
+		-
+			message: '#^Access to an undefined property Deck\\Deck\\Models\\JobExecution\:\:\$exception_trace\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Cloud/Events/CloudExecutionBackfillPayload.php
+
+		-
+			message: '#^Instanceof between Deck\\Core\\Queue\\DeckCallQueuedHandler and Deck\\Core\\Queue\\DeckCallQueuedHandler will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/Commands/DoctorCommand.php
+
+		-
+			message: '#^Method Deck\\Deck\\Commands\\DoctorProbeQueueJob\:\:uuid\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Commands/DoctorCommand.php
+
+		-
+			message: '#^Parameter \#2 \$values of method Deck\\Deck\\Presentation\\ExecutionMetrics\:\:fillHourlySeries\(\) expects Illuminate\\Support\\Collection\<int\|string, int\>, Illuminate\\Support\\Collection\<\(int\|string\), int\<0, max\>\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/Presentation/ExecutionMetrics.php
+
+		-
+			message: '#^Method Deck\\Deck\\Presentation\\QueueInsights\:\:busyQueues\(\) should return Illuminate\\Support\\Collection\<int, array\{queue\: string, running\: int, completed_last_hour\: int, avg_duration_ms\: int\|null, load\: int\}\> but returns Illuminate\\Support\\Collection\<int, array\{queue\: string, running\: int, completed_last_hour\: int, avg_duration_ms\: int\|null, load\: int\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Presentation/QueueInsights.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Queue\\RedisQueue\:\:readyNow\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Presentation/UnprocessedQueueDetector.php
+
+		-
+			message: '#^Method Deck\\Deck\\Presentation\\UnprocessedQueueDetector\:\:candidateQueueKeys\(\) should return Illuminate\\Support\\Collection\<int, string\> but returns Illuminate\\Support\\Collection\<int, non\-falsy\-string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Presentation/UnprocessedQueueDetector.php

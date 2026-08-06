@@ -2,8 +2,8 @@
 
 namespace Deck\Deck\Livewire;
 
-use Deck\Deck\Horizon\DeckHorizon;
-use Deck\Deck\Horizon\HorizonSnapshot;
+use Deck\Core\Horizon\DeckHorizon;
+use Deck\Core\Horizon\HorizonSnapshot;
 use Deck\Deck\Livewire\Concerns\InteractsWithActionConfirmation;
 use Deck\Deck\Presentation\DeckPolling;
 use Deck\Deck\Presentation\QueueAdmin;

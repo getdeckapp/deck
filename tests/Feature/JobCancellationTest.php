@@ -1,10 +1,10 @@
 <?php
 
-use Deck\Deck\Cancellation\JobCancellation;
-use Deck\Deck\Core\DeckInstallation;
+use Deck\Core\Cancellation\JobCancellation;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Exceptions\JobCancelledException;
+use Deck\Core\Support\DeckInstallation;
 use Deck\Deck\Deck;
-use Deck\Deck\Enums\JobExecutionStatus;
-use Deck\Deck\Exceptions\JobCancelledException;
 use Deck\Deck\Facades\Deck as DeckFacade;
 use Deck\Deck\Livewire\Dashboard;
 use Deck\Deck\Models\JobExecution;

@@ -2,9 +2,9 @@
 
 namespace Deck\Deck\Presentation;
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Horizon\HorizonSnapshot;
 use Deck\Deck\Enums\QueueBusynessLevel;
-use Deck\Deck\Horizon\HorizonSnapshot;
 use Deck\Deck\Models\JobExecution;
 
 class QueueBusyness

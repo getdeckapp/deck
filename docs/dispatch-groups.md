@@ -100,7 +100,7 @@ When stamping a dispatch, `DispatchGroup::resolveForDispatch()` returns the firs
 
 ### Request scope
 
-Register middleware `Deck\Deck\Http\Middleware\AssignDispatchGroup` (auto-pushed to `web` when enabled, or documented for manual registration).
+Register middleware `Deck\Core\Http\Middleware\AssignDispatchGroup` (auto-pushed to `web` when enabled, or documented for manual registration).
 
 On first access per request:
 
@@ -135,7 +135,7 @@ Child dispatches inside `handle()` see the scoped group via `DispatchGroup::curr
 ### Manual scope
 
 ```php
-use Deck\Deck\Dispatch\DispatchGroup;
+use Deck\Core\Dispatch\DispatchGroup;
 
 DispatchGroup::using('inventory-sync-2025-05-25', function () {
     ImportChunkJob::dispatch($chunk);
@@ -268,7 +268,7 @@ When `enabled => false`, no stamping, no middleware, no UI surfaces.
 ### Core
 
 ```php
-namespace Deck\Deck\Dispatch;
+namespace Deck\Core\Dispatch;
 
 final class DispatchGroup
 {

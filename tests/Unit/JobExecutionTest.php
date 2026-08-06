@@ -1,6 +1,6 @@
 <?php
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobExecution;
 
 it('scopes executions to the current installation', function () {

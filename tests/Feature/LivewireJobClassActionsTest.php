@@ -1,8 +1,8 @@
 <?php
 
-use Deck\Deck\Blocking\JobClassBlock;
-use Deck\Deck\Cancellation\JobCancellation;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Blocking\JobClassBlock;
+use Deck\Core\Cancellation\JobCancellation;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Livewire\JobClassShow;
 use Livewire\Livewire;
 

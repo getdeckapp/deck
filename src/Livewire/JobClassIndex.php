@@ -2,7 +2,7 @@
 
 namespace Deck\Deck\Livewire;
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobClassStat;
 use Illuminate\View\View;
 use Livewire\Attributes\Layout;

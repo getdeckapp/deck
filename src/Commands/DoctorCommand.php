@@ -3,15 +3,15 @@
 namespace Deck\Deck\Commands;
 
 use Composer\InstalledVersions;
-use Deck\Deck\Contracts\JobExecutionRecorder;
+use Deck\Core\Contracts\JobExecutionRecorder;
+use Deck\Core\Data\JobExecutionRecord;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Queue\DeckCallQueuedHandler;
+use Deck\Core\Recording\QueuedJobMetadata;
+use Deck\Core\Support\DeckInstallation;
 use Deck\Deck\Core\DeckDatabase;
-use Deck\Deck\Core\DeckInstallation;
 use Deck\Deck\Core\PublishedMigrations;
-use Deck\Deck\Data\JobExecutionRecord;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobExecution;
-use Deck\Deck\Queue\DeckCallQueuedHandler;
-use Deck\Deck\Recording\QueuedJobMetadata;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Queue\Job as QueueJobContract;
 use Illuminate\Queue\CallQueuedHandler;

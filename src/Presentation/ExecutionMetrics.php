@@ -2,9 +2,9 @@
 
 namespace Deck\Deck\Presentation;
 
-use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Carbon\CarbonPeriod;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobExecution;
 use Illuminate\Support\Collection;
 
@@ -64,7 +64,7 @@ class ExecutionMetrics
 
         $counts = JobExecution::query()
             ->forInstallation()
-            ->where('status', \Deck\Deck\Enums\JobExecutionStatus::Failed)
+            ->where('status', JobExecutionStatus::Failed)
             ->where('started_at', '>=', $since)
             ->select('started_at')
             ->get()

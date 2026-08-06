@@ -1,6 +1,6 @@
 <?php
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobClassStat;
 
 it('filters activity by connection and tag', function () {

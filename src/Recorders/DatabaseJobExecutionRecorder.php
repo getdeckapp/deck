@@ -2,12 +2,12 @@
 
 namespace Deck\Deck\Recorders;
 
-use Deck\Deck\Contracts\JobExecutionRecorder;
-use Deck\Deck\Core\DeckResilience;
-use Deck\Deck\Data\JobExecutionRecord;
-use Deck\Deck\Data\ObservabilitySnapshot;
-use Deck\Deck\Enums\JobExecutionStatus;
-use Deck\Deck\Events\JobExecutionRecorded;
+use Deck\Core\Contracts\JobExecutionRecorder;
+use Deck\Core\Data\JobExecutionRecord;
+use Deck\Core\Data\ObservabilitySnapshot;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Events\JobExecutionRecorded;
+use Deck\Core\Support\DeckResilience;
 use Deck\Deck\Models\JobClassStat;
 use Deck\Deck\Models\JobExecution;
 

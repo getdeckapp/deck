@@ -2,11 +2,11 @@
 
 namespace Deck\Deck\Livewire;
 
-use Deck\Deck\Cloud\Connection\CloudConnectionProbe;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Cloud\Connection\CloudConnectionProbe;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Horizon\DeckHorizon;
+use Deck\Core\Horizon\HorizonSnapshot;
 use Deck\Deck\Enums\QueueBusynessLevel;
-use Deck\Deck\Horizon\DeckHorizon;
-use Deck\Deck\Horizon\HorizonSnapshot;
 use Deck\Deck\Livewire\Concerns\InteractsWithExecutions;
 use Deck\Deck\Models\JobClassStat;
 use Deck\Deck\Models\JobExecution;

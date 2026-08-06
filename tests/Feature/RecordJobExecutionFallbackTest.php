@@ -1,8 +1,8 @@
 <?php
 
-use Deck\Deck\Core\DeckInstallation;
-use Deck\Deck\Enums\JobExecutionStatus;
-use Deck\Deck\Listeners\RecordJobExecution;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Listeners\RecordJobExecution;
+use Deck\Core\Support\DeckInstallation;
 use Deck\Deck\Models\JobExecution;
 use Deck\Deck\Tests\Fixtures\SuccessfulTestJob;
 use Illuminate\Contracts\Queue\Job as QueueJobContract;

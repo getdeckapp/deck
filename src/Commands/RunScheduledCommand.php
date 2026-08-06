@@ -2,7 +2,7 @@
 
 namespace Deck\Deck\Commands;
 
-use Deck\Deck\Cloud\DeckCloud;
+use Deck\Cloud\DeckCloud;
 use Illuminate\Console\Command;
 
 class RunScheduledCommand extends Command

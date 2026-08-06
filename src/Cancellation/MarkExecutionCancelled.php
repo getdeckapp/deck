@@ -2,12 +2,12 @@
 
 namespace Deck\Deck\Cancellation;
 
-use Deck\Deck\Contracts\JobExecutionRecorder;
-use Deck\Deck\Core\Concerns\RunsSilently;
-use Deck\Deck\Data\JobExecutionRecord;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Contracts\JobExecutionRecorder;
+use Deck\Core\Data\JobExecutionRecord;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Recording\QueuedJobMetadata;
+use Deck\Core\Support\Concerns\RunsSilently;
 use Deck\Deck\Models\JobExecution;
-use Deck\Deck\Recording\QueuedJobMetadata;
 
 class MarkExecutionCancelled
 {

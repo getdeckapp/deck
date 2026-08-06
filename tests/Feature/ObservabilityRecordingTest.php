@@ -1,15 +1,15 @@
 <?php
 
-use Deck\Deck\Cloud\Events\CloudObservabilityIngestFields;
-use Deck\Deck\Cloud\Events\JobExecutionIngestPayload;
-use Deck\Deck\Contracts\JobExecutionRecorder;
-use Deck\Deck\Data\JobExecutionRecord;
-use Deck\Deck\Data\ObservabilitySnapshot;
-use Deck\Deck\Dispatch\DispatchGroup;
-use Deck\Deck\Enums\DispatchGroupSource;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Cloud\Events\JobExecutionIngestPayload;
+use Deck\Core\Contracts\JobExecutionRecorder;
+use Deck\Core\Data\JobExecutionRecord;
+use Deck\Core\Data\ObservabilitySnapshot;
+use Deck\Core\Dispatch\DispatchGroup;
+use Deck\Core\Enums\DispatchGroupSource;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Recording\QueuedJobMetadata;
+use Deck\Deck\Cloud\Events\CloudExecutionBackfillPayload;
 use Deck\Deck\Models\JobExecution;
-use Deck\Deck\Recording\QueuedJobMetadata;
 use Deck\Deck\Tests\Fixtures\SuccessfulTestJob;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
@@ -140,7 +140,7 @@ it('maps stored execution observability for cloud backfill payloads', function (
         'dispatch_group_source' => DispatchGroupSource::Request,
     ]);
 
-    $fields = CloudObservabilityIngestFields::fromExecution($execution);
+    $fields = CloudExecutionBackfillPayload::fromExecution($execution);
 
     expect($fields)->toMatchArray([
         'dispatched_at' => '2026-05-25T14:02:01+00:00',

@@ -1,9 +1,9 @@
 <?php
 
-use Deck\Deck\Cloud\Agent\CloudAgentRegistry;
-use Deck\Deck\Cloud\Agent\SyncThrottle;
-use Deck\Deck\Core\DeckInstallation;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Cloud\Agent\CloudAgentRegistry;
+use Deck\Cloud\Agent\SyncThrottle;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Support\DeckInstallation;
 use Deck\Deck\Models\JobClassStat;
 use Deck\Deck\Models\JobExecution;
 use Deck\Deck\Tests\TestCase;

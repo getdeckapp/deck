@@ -1,6 +1,6 @@
 <?php
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Presentation\ExecutionMetrics;
 
 it('builds hourly job volume from executions', function () {

@@ -2,15 +2,15 @@
 
 namespace Deck\Deck\Models;
 
-use Deck\Deck\Cancellation\JobCancellation;
-use Deck\Deck\Data\JobProgressState;
-use Deck\Deck\Enums\DispatchGroupSource;
-use Deck\Deck\Enums\JobExecutionStatus;
-use Deck\Deck\Horizon\DeckHorizon;
+use Deck\Core\Cancellation\JobCancellation;
+use Deck\Core\Data\JobProgressState;
+use Deck\Core\Enums\DispatchGroupSource;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Horizon\DeckHorizon;
+use Deck\Core\Recording\JobProgress;
 use Deck\Deck\Models\Concerns\BelongsToDeckInstallation;
 use Deck\Deck\Models\Concerns\UsesDeckConnection;
 use Deck\Deck\Presentation\FormatDuration;
-use Deck\Deck\Recording\JobProgress;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 

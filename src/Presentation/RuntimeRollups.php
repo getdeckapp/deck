@@ -2,8 +2,8 @@
 
 namespace Deck\Deck\Presentation;
 
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Data\RuntimeRollup;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobExecution;
 use Illuminate\Support\Collection;
 

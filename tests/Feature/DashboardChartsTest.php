@@ -1,7 +1,7 @@
 <?php
 
-use Deck\Deck\Enums\JobExecutionStatus;
-use Deck\Deck\Horizon\HorizonSnapshot;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Horizon\HorizonSnapshot;
 
 it('renders job volume and duration charts on the overview', function () {
     createDeckExecution([

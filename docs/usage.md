@@ -18,8 +18,8 @@ Prefix is configurable via `deck.route_prefix`.
 ## Cooperative cancellation
 
 ```php
-use Deck\Deck\Middleware\Cancellable;
-use Deck\Deck\Cancellation\JobCancellation;
+use Deck\Core\Middleware\Cancellable;
+use Deck\Core\Cancellation\JobCancellation;
 
 class GenerateReport implements ShouldQueue
 {
@@ -62,7 +62,7 @@ Blocked jobs are intercepted at dispatch (status `blocked`). Available from the 
 ## Job progress
 
 ```php
-use Deck\Deck\Recording\JobProgress;
+use Deck\Core\Recording\JobProgress;
 
 JobProgress::update($this->job->uuid(), 45, 'Imported 450 of 1000 rows');
 ```
