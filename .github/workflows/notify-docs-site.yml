@@ -1,0 +1,24 @@
+name: notify-docs-site
+
+# The marketing/docs site (getdeckapp/deckapp.cloud) syncs these docs at
+# build time via `npm run sync:package-docs`. Ping it whenever docs change
+# so it rebuilds and republishes without waiting for a commit over there.
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/notify-docs-site.yml'
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger deckapp.cloud rebuild
+        run: |
+          curl -fsS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.DOCS_SITE_DISPATCH_TOKEN }}" \
+            https://api.github.com/repos/getdeckapp/deckapp.cloud/dispatches \
+            -d '{"event_type":"docs-updated"}'
