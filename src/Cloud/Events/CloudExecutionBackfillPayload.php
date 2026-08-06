@@ -2,10 +2,19 @@
 
 namespace Deck\Deck\Cloud\Events;
 
-use Deck\Deck\Cloud\DeckCloud;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Cloud\DeckCloud;
+use Deck\Cloud\Events\CloudObservabilityIngestFields;
+use Deck\Core\Data\ObservabilitySnapshot;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobExecution;
 
+/**
+ * Builds a Deck Cloud ingest payload from a locally stored execution row.
+ *
+ * Backfill inherently needs the database, so it lives in deck/deck and depends
+ * on deck/cloud only for transport and the shared observability serializer
+ * ({@see CloudObservabilityIngestFields::fromSnapshot()}).
+ */
 class CloudExecutionBackfillPayload
 {
     /**
@@ -23,7 +32,7 @@ class CloudExecutionBackfillPayload
             'status' => $execution->status->value,
             'attempt' => $execution->attempt,
             'started_at' => $execution->started_at->utc()->toIso8601String(),
-            ...CloudObservabilityIngestFields::fromExecution($execution),
+            ...CloudObservabilityIngestFields::fromSnapshot(self::observabilitySnapshot($execution), $execution->wait_ms),
         ];
 
         if ($execution->tags !== null && $execution->tags !== []) {
@@ -65,5 +74,18 @@ class CloudExecutionBackfillPayload
         }
 
         return $payload;
+    }
+
+    private static function observabilitySnapshot(JobExecution $execution): ObservabilitySnapshot
+    {
+        return new ObservabilitySnapshot(
+            dispatchedAt: $execution->dispatched_at,
+            dispatchGroupId: $execution->dispatch_group_id,
+            dispatchGroupSource: $execution->dispatch_group_source,
+            batchId: $execution->batch_id,
+            parentJobUuid: $execution->parent_job_uuid,
+            parentJobClass: $execution->parent_job_class,
+            dispatchOrigin: $execution->dispatch_origin,
+        );
     }
 }

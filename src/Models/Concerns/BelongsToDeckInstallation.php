@@ -2,7 +2,7 @@
 
 namespace Deck\Deck\Models\Concerns;
 
-use Deck\Deck\Core\DeckInstallation;
+use Deck\Core\Support\DeckInstallation;
 use Illuminate\Database\Eloquent\Builder;
 
 trait BelongsToDeckInstallation

@@ -1,8 +1,7 @@
 <?php
 
-use Deck\Deck\Cancellation\JobExecutionRetry;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Deck;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Tests\Fixtures\ParameterizedTestJob;
 use Deck\Deck\Tests\Fixtures\SuccessfulTestJob;
 use Illuminate\Support\Facades\Bus;
@@ -53,7 +52,7 @@ it('refuses to redispatch jobs that require constructor arguments', function () 
         'exception_message' => 'failed',
     ]);
 
-    $result = app(JobExecutionRetry::class)->retry($execution);
+    $result = app(Deck::class)->retryExecution($execution->uuid, $execution->attempt);
 
     expect($result->success)->toBeFalse()
         ->and($result->message)->toContain('constructor arguments');

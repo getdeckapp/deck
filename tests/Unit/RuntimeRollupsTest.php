@@ -1,6 +1,6 @@
 <?php
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Presentation\RuntimeRollups;
 
 it('calculates runtime percentiles and failure rate for a job class', function () {

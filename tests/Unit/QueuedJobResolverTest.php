@@ -1,10 +1,10 @@
 <?php
 
-use Deck\Deck\Core\DeckInstallation;
-use Deck\Deck\Listeners\RecordJobExecution;
+use Deck\Core\Listeners\RecordJobExecution;
+use Deck\Core\Recording\QueuedJobMetadata;
+use Deck\Core\Recording\QueuedJobResolver;
+use Deck\Core\Support\DeckInstallation;
 use Deck\Deck\Models\JobExecution;
-use Deck\Deck\Recording\QueuedJobMetadata;
-use Deck\Deck\Recording\QueuedJobResolver;
 use Deck\Deck\Tests\Fixtures\SuccessfulTestJob;
 use Illuminate\Contracts\Queue\Job as QueueJobContract;
 use Illuminate\Mail\SendQueuedMailable;

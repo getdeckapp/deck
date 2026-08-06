@@ -2,7 +2,7 @@
 
 namespace Deck\Deck\Models;
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Models\Concerns\BelongsToDeckInstallation;
 use Deck\Deck\Models\Concerns\UsesDeckConnection;
 use Deck\Deck\Presentation\FormatDuration;

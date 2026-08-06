@@ -1,7 +1,7 @@
 <?php
 
+use Deck\Core\Horizon\HorizonSnapshot;
 use Deck\Deck\Data\UnprocessedQueue;
-use Deck\Deck\Horizon\HorizonSnapshot;
 use Deck\Deck\Presentation\UnprocessedQueueDetector;
 
 it('shows unprocessed queues warning on the dashboard', function () {

@@ -1,6 +1,6 @@
 <?php
 
-use Deck\Deck\Blocking\JobClassBlock;
+use Deck\Core\Blocking\JobClassBlock;
 use Deck\Deck\Livewire\JobClassShow;
 use Deck\Deck\Tests\Fixtures\SuccessfulTestJob;
 use Livewire\Livewire;

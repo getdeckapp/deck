@@ -2,6 +2,8 @@
 
 namespace Deck\Deck\Tests;
 
+use Deck\Cloud\DeckCloudServiceProvider;
+use Deck\Core\DeckCoreServiceProvider;
 use Deck\Deck\DeckServiceProvider;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -11,6 +13,8 @@ class TestCase extends Orchestra
     protected function getPackageProviders($app): array
     {
         return [
+            DeckCoreServiceProvider::class,
+            DeckCloudServiceProvider::class,
             DeckServiceProvider::class,
             LivewireServiceProvider::class,
         ];

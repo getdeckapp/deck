@@ -2,10 +2,10 @@
 
 namespace Deck\Deck\Presentation;
 
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Data\DeckFailureRateAlert;
 use Deck\Deck\Data\DeckStaleJobAlert;
 use Deck\Deck\Data\DeckUnprocessedQueueAlert;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobClassStat;
 use Deck\Deck\Models\JobExecution;
 use Illuminate\Support\Collection;

@@ -1,8 +1,8 @@
 <?php
 
+use Deck\Deck\Core\DeckDatabase;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Deck\Deck\Core\DeckDatabase;
 
 return new class extends Migration
 {

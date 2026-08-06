@@ -1,7 +1,7 @@
 <?php
 
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Commands\CheckAlertsCommand;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Presentation\DeckAlertChecker;
 
 it('detects job classes above the configured failure-rate threshold', function () {

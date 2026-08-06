@@ -11,8 +11,8 @@
 <body class="h-full bg-zinc-100 antialiased">
 @php
     $routeName = request()->route()?->getName() ?? '';
-    $horizonUrl = \Deck\Deck\Horizon\DeckHorizon::dashboardUrl();
-    $deckCloudConnection = $deckCloudConnection ?? app(\Deck\Deck\Cloud\Connection\CloudConnectionProbe::class)->status();
+    $horizonUrl = \Deck\Core\Horizon\DeckHorizon::dashboardUrl();
+    $deckCloudConnection = $deckCloudConnection ?? app(\Deck\Cloud\Connection\CloudConnectionProbe::class)->status();
 @endphp
 
 <div class="flex min-h-full">
@@ -69,12 +69,12 @@
                     <span
                         class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] px-2 py-0.5 font-mono text-zinc-300 ring-1 ring-white/[0.06]">
                         <span class="size-1.5 rounded-full bg-zinc-500" aria-hidden="true"></span>
-                        {{ \Deck\Deck\Core\DeckInstallation::project() }}
+                        {{ \Deck\Core\Support\DeckInstallation::project() }}
                     </span>
                     <span
                         class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/[0.12] px-2 py-0.5 font-mono text-amber-200 ring-1 ring-amber-400/20">
                         <span class="size-1.5 rounded-full bg-amber-400" aria-hidden="true"></span>
-                        {{ \Deck\Deck\Core\DeckInstallation::environment() }}
+                        {{ \Deck\Core\Support\DeckInstallation::environment() }}
                     </span>
                 </div>
             </div>
@@ -161,7 +161,7 @@
 
             @if ($deckCloudConnection->isEnabled())
                 @include('deck::partials.cloud-connection', ['connection' => $deckCloudConnection, 'variant' => 'sidebar'])
-            @elseif (config('deck.cloud.promo') && ! \Deck\Deck\Cloud\DeckCloud::isEnabled())
+            @elseif (config('deck.cloud.promo') && ! \Deck\Cloud\DeckCloud::isEnabled())
                 <div class="px-3 pb-4">
                     <div class="relative overflow-hidden rounded-xl p-4"
                          style="background: linear-gradient(135deg, rgba(245, 158, 11,0.18) 0%, rgba(139,92,246,0.12) 50%, rgba(245, 158, 11,0.06) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), inset 0 0 0 1px rgba(129,140,248,0.18);">

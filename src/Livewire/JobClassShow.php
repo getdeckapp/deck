@@ -2,9 +2,9 @@
 
 namespace Deck\Deck\Livewire;
 
-use Deck\Deck\Blocking\JobClassBlock;
+use Deck\Core\Blocking\JobClassBlock;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Deck;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Livewire\Concerns\InteractsWithExecutions;
 use Deck\Deck\Models\JobClassStat;
 use Deck\Deck\Models\JobExecution;

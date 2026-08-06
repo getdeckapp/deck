@@ -2,7 +2,7 @@
 
 namespace Deck\Deck\Livewire\Concerns;
 
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobExecution;
 use Illuminate\Database\Eloquent\Builder;
 

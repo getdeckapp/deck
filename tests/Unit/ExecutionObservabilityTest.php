@@ -1,6 +1,6 @@
 <?php
 
-use Deck\Deck\Enums\DispatchGroupSource;
+use Deck\Core\Enums\DispatchGroupSource;
 use Deck\Deck\Models\JobExecution;
 use Deck\Deck\Presentation\ExecutionObservability;
 

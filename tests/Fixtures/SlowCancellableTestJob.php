@@ -2,8 +2,8 @@
 
 namespace Deck\Deck\Tests\Fixtures;
 
-use Deck\Deck\Cancellation\JobCancellation;
-use Deck\Deck\Middleware\Cancellable;
+use Deck\Core\Cancellation\JobCancellation;
+use Deck\Core\Middleware\Cancellable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

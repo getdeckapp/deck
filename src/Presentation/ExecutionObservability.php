@@ -2,7 +2,7 @@
 
 namespace Deck\Deck\Presentation;
 
-use Deck\Deck\Enums\DispatchGroupSource;
+use Deck\Core\Enums\DispatchGroupSource;
 use Deck\Deck\Models\JobExecution;
 use Illuminate\Database\Eloquent\Builder;
 

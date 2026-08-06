@@ -2,9 +2,9 @@
 
 namespace Deck\Deck\Presentation;
 
+use Deck\Core\Horizon\DeckHorizon;
+use Deck\Core\Horizon\HorizonSnapshot;
 use Deck\Deck\Data\UnprocessedQueue;
-use Deck\Deck\Horizon\DeckHorizon;
-use Deck\Deck\Horizon\HorizonSnapshot;
 use Illuminate\Contracts\Queue\Factory as QueueFactory;
 use Illuminate\Contracts\Queue\Queue;
 use Illuminate\Queue\RedisQueue;

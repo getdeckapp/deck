@@ -1,9 +1,9 @@
 <?php
 
-use Deck\Deck\Blocking\JobClassBlock;
-use Deck\Deck\Cancellation\JobCancellation;
+use Deck\Core\Blocking\JobClassBlock;
+use Deck\Core\Cancellation\JobCancellation;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Deck;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Facades\Deck as DeckFacade;
 use Deck\Deck\Tests\Fixtures\SuccessfulTestJob;
 

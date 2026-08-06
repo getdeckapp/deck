@@ -21,8 +21,20 @@
             "role": "Developer"
         }
     ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../core"
+        },
+        {
+            "type": "path",
+            "url": "../cloud"
+        }
+    ],
     "require": {
         "php": "^8.3",
+        "deck/cloud": "*",
+        "deck/core": "*",
         "illuminate/contracts": "^11.0||^12.0||^13.0",
         "illuminate/database": "^11.0||^12.0||^13.0",
         "illuminate/queue": "^11.0||^12.0||^13.0",
@@ -83,5 +95,7 @@
                 "Deck": "Deck\\Deck\\Facades\\Deck"
             }
         }
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

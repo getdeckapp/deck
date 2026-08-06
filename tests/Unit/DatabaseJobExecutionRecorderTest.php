@@ -1,12 +1,12 @@
 <?php
 
-use Deck\Deck\Contracts\JobExecutionRecorder;
-use Deck\Deck\Core\DeckInstallation;
-use Deck\Deck\Data\JobExecutionRecord;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Contracts\JobExecutionRecorder;
+use Deck\Core\Data\JobExecutionRecord;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Recording\QueuedJobMetadata;
+use Deck\Core\Support\DeckInstallation;
 use Deck\Deck\Models\JobExecution;
 use Deck\Deck\Recorders\DatabaseJobExecutionRecorder;
-use Deck\Deck\Recording\QueuedJobMetadata;
 use Illuminate\Support\Carbon;
 
 it('does not rethrow when the database is unavailable', function () {

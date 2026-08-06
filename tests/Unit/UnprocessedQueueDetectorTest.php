@@ -1,6 +1,6 @@
 <?php
 
-use Deck\Deck\Horizon\HorizonSnapshot;
+use Deck\Core\Horizon\HorizonSnapshot;
 use Deck\Deck\Presentation\UnprocessedQueueDetector;
 use Illuminate\Contracts\Queue\Factory as QueueFactory;
 use Illuminate\Queue\RedisQueue;

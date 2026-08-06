@@ -2,20 +2,21 @@
 
 namespace Deck\Deck;
 
-use Deck\Deck\Blocking\JobClassBlock;
-use Deck\Deck\Cancellation\JobCancellation;
-use Deck\Deck\Cancellation\JobExecutionRetry;
+use Deck\Core\Blocking\JobClassBlock;
+use Deck\Core\Cancellation\JobCancellation;
+use Deck\Core\Cancellation\JobExecutionRetry;
+use Deck\Core\Cancellation\PendingJobCancellation;
+use Deck\Core\Data\JobClassBlockAudit;
+use Deck\Core\Data\JobExecutionRetryContext;
+use Deck\Core\Data\PendingCancelResult;
+use Deck\Core\Data\RetryExecutionResult;
+use Deck\Core\Enums\JobExecutionStatus;
+use Deck\Core\Recording\JobProgress;
+use Deck\Core\Support\DeferDeckSideEffects;
 use Deck\Deck\Cancellation\MarkExecutionCancelled;
-use Deck\Deck\Cancellation\PendingJobCancellation;
-use Deck\Deck\Core\DeferDeckSideEffects;
 use Deck\Deck\Data\ClearQueueResult;
-use Deck\Deck\Data\JobClassBlockAudit;
-use Deck\Deck\Data\PendingCancelResult;
-use Deck\Deck\Data\RetryExecutionResult;
-use Deck\Deck\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobExecution;
 use Deck\Deck\Presentation\QueueAdmin;
-use Deck\Deck\Recording\JobProgress;
 use Illuminate\Support\Carbon;
 
 class Deck
@@ -52,7 +53,13 @@ class Deck
             );
         }
 
-        return app(JobExecutionRetry::class)->retry($execution);
+        return app(JobExecutionRetry::class)->retry(new JobExecutionRetryContext(
+            uuid: $execution->uuid,
+            status: $execution->status,
+            jobClass: $execution->job_class,
+            connection: $execution->getAttribute('connection') ?? '',
+            queue: $execution->queue ?? '',
+        ));
     }
 
     public function cancelPending(string $uuid, ?string $connection = null, ?string $queue = null, bool $force = false): PendingCancelResult

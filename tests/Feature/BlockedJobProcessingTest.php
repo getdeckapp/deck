@@ -1,10 +1,10 @@
 <?php
 
-use Deck\Deck\Blocking\InterceptBlockedQueueJob;
-use Deck\Deck\Blocking\JobClassBlock;
-use Deck\Deck\Blocking\JobClassIdentifierRegistry;
-use Deck\Deck\Bus\DeckDispatcher;
-use Deck\Deck\Enums\JobExecutionStatus;
+use Deck\Core\Blocking\InterceptBlockedQueueJob;
+use Deck\Core\Blocking\JobClassBlock;
+use Deck\Core\Blocking\JobClassIdentifierRegistry;
+use Deck\Core\Bus\DeckDispatcher;
+use Deck\Core\Enums\JobExecutionStatus;
 use Deck\Deck\Models\JobClassStat;
 use Deck\Deck\Models\JobExecution;
 use Deck\Deck\Tests\Fixtures\SuccessfulTestJob;
