@@ -60,7 +60,10 @@
     "autoload": {
         "psr-4": {
             "Deck\\Deck\\": "src/"
-        }
+        },
+        "files": [
+            "src/compat.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
