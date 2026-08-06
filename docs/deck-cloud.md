@@ -2,7 +2,12 @@
 
 **One operations dashboard for every Laravel app — without replacing Horizon or moving your queues.**
 
-Horizon and Redis stay on your infrastructure. The `deck/deck` package is the **agent**; [Deck Cloud](https://deckapp.cloud) is where operators manage many services.
+Horizon and Redis stay on your infrastructure. A Deck **agent** in each app talks to [Deck Cloud](https://deckapp.cloud), where operators manage many services. You get that agent either way you install:
+
+- **`deck/deck`** — the full self-hosted app *plus* the agent (local dashboard **and** Cloud).
+- **`deck/cloud`** — a slim, agent-only install: streams to Cloud with no local dashboard or database. Ideal for worker boxes or apps that only use Deck Cloud.
+
+Pick one per deployable — see [Choosing a package](getting-started.md#choosing-a-package). Everything below applies to both.
 
 ## What you get
 
@@ -24,12 +29,12 @@ Horizon and Redis stay on your infrastructure. The `deck/deck` package is the **
   Each app: Horizon / Redis (unchanged)
 ```
 
-1. Install `deck/deck` in each Laravel app.
+1. Install `deck/deck` (full app) or `deck/cloud` (slim agent) in each Laravel app.
 2. Set stable `DECK_PROJECT` and `DECK_ENVIRONMENT` per deployable.
 3. Add a **Deck Cloud API key** — the agent enables automatically.
 4. Open Cloud, filter by project and environment, act on queues from one place.
 
-The in-app dashboard shows a **Cloud connection** indicator when linked. Remote commands use the same primitives as locally: cooperative cancel, block class, cancel pending, and more.
+With `deck/deck`, the in-app dashboard shows a **Cloud connection** indicator when linked; a `deck/cloud` agent has no local dashboard but reports and applies commands identically. Remote commands use the same primitives as locally: cooperative cancel, block class, cancel pending, and more.
 
 ## Connect an app
 

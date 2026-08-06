@@ -39,7 +39,7 @@ DECK_API_KEY=your-agent-token
 
 ## Packages
 
-Deck is three Composer packages built around one event seam. `composer require deck/deck` gives you everything below; you never install the pieces by hand.
+Deck is three Composer packages built around one event seam. Install **one** of the top two: `composer require deck/deck` for the full self-hosted app, or `composer require deck/cloud` for a slim Cloud-only agent. `deck/core` is a shared dependency you never install by hand.
 
 | Package | Install for | Database? | Dashboard? |
 | --- | --- | --- | --- |
