@@ -1,5 +1,31 @@
 # Upgrading
 
+## Deck is now three packages (`deck/core` + `deck/cloud` + `deck/deck`)
+
+Deck's internals were split into three Composer packages: `deck/core` (the
+queue-instrumentation kernel), `deck/cloud` (the Deck Cloud agent), and
+`deck/deck` (the database sink + dashboard — this package). `deck/deck` now
+requires the other two, so **`composer require deck/deck` still installs the full
+experience with no extra steps**, and `composer update` pulls the new packages in
+automatically.
+
+What changed for you:
+
+- **Nothing** if you only use the `Deck` facade, the dashboard, config, or the
+  `DECK_*` env variables — the `Deck\Deck\` namespace, the facade, config keys,
+  and env variables are all unchanged.
+- **Kernel class names moved** if you reference them directly in your own code.
+  The queue kernel is now under `Deck\Core\` and the cloud agent under
+  `Deck\Cloud\`. The most likely references to update:
+  - `Deck\Deck\Events\JobExecutionRecorded` → `Deck\Core\Events\JobExecutionRecorded`
+  - `Deck\Deck\Data\JobExecutionRecord` → `Deck\Core\Data\JobExecutionRecord`
+  - `Deck\Deck\Contracts\JobExecutionRecorder` → `Deck\Core\Contracts\JobExecutionRecorder`
+  - `Deck\Deck\Middleware\{Cancellable,Blockable}` → `Deck\Core\Middleware\…`
+  - `Deck\Deck\Cancellation\JobCancellation` → `Deck\Core\Cancellation\JobCancellation`
+
+New: to run a **slim, database-free agent** (no dashboard, no local tables) on a
+worker box, install `deck/cloud` on its own instead of `deck/deck`.
+
 ## Upgrading to 1.1.15 or later from an earlier version
 
 Deck now **discovers and runs its own migrations** from the package — you no longer
