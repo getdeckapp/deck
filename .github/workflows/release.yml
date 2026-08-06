@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - v2
 
 permissions:
   contents: write
@@ -34,13 +35,26 @@ jobs:
 
           git fetch --tags --force
 
-          LATEST_VERSION=$(
-            git tag -l \
-            | grep -E '^(v)?[0-9]+\.[0-9]+\.[0-9]+$' \
-            | sed 's/^v//' \
-            | sort -t. -k1,1n -k2,2n -k3,3n \
-            | tail -n1
-          )
+          # Version lines are branch-scoped: a `vN` branch releases the N.x line
+          # (and waits for that line to be seeded by a manual N.0.0 tag), while a
+          # default branch (main/master) uses the newest tag overall.
+          BRANCH="${GITHUB_REF_NAME}"
+          ALL_VERSIONS=$(git tag -l | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^v//' | sort -t. -k1,1n -k2,2n -k3,3n)
+
+          if [[ "$BRANCH" =~ ^v([0-9]+)$ ]]; then
+            MAJOR_LINE="${BASH_REMATCH[1]}"
+            LINE_VERSIONS=$(echo "$ALL_VERSIONS" | grep -E "^${MAJOR_LINE}\." || true)
+
+            if [ -z "$LINE_VERSIONS" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "No ${MAJOR_LINE}.x tag yet — tag ${MAJOR_LINE}.0.0 manually to seed this line."
+              exit 0
+            fi
+
+            LATEST_VERSION=$(echo "$LINE_VERSIONS" | tail -n1)
+          else
+            LATEST_VERSION=$(echo "$ALL_VERSIONS" | tail -n1)
+          fi
 
           if [ -n "$LATEST_VERSION" ]; then
             PREVIOUS_TAG=$(git tag -l | grep -E "^(v)?${LATEST_VERSION}$" | head -n1)
